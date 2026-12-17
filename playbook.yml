@@ -1,7 +1,7 @@
 - hosts: all
   gather_facts: false
   environment:
-      env_variable: "{{ lookup('ansible.builtin.env', 'CUSTOM_VAR') | defalt('variable CUSTOM_VAR not found') }}"
+      env_variable: "{{ lookup('ansible.builtin.env', 'CUSTOM_VAR') | default('variable CUSTOM_VAR not found') }}"
   tasks:
     - name: Debug
       ansible.builtin.debug:
